@@ -7,4 +7,5 @@ import java.time.*;
 import java.time.format.DateTimeParseException;
 
 public class JsonTypeAdapter {
+
 }
