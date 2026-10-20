@@ -9,6 +9,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 
 public class JsonMovieDAO implements MovieDAO<MovieSearchResult> {
@@ -29,25 +30,26 @@ public class JsonMovieDAO implements MovieDAO<MovieSearchResult> {
     @Override
     public List<MovieSearchResult> search(String title) {
         String responseBody = fetchRawData(title);
-       // prettyPrintResponse(responseBody);
+        // prettyPrintResponse(responseBody);
+        Gson gson = new GsonBuilder()
+                .registerTypeAdapter(LocalDate.class, new JsonTypeAdapter.LocalDateDeserializer())
+                .create();
         TmdbMovieResponse movieResponse = null;
         try {
-            movieResponse = gson.fromjason(responseBody, TmdbMovieResponse.class);
-        } catch (JsonSyntaxException e) {
-
-    }
-        return List.of();
+            movieResponse = gson.fromJson(responseBody, TmdbMovieResponse.class);
+        } catch(JsonSyntaxException e) {
+            throw new RuntimeException(e);
+        }
+        return movieResponse.getResults();
     }
 
     public void prettyPrintResponse(String responseBody) {
         Gson gson = new GsonBuilder()
                 .setPrettyPrinting()
                 .create();
-
         JsonElement jsonElement = new JsonParser().parse(responseBody);
         String json = gson.toJson(jsonElement);
-        prettyPrintResponse(json);
-        return ;
+        System.out.print(json);
     }
 
     public String fetchRawData(String title) {
