@@ -6,7 +6,7 @@ public class MovieSearchResult {
     private String id;
     private String title;
     private String overview;
-//    private LocalDate release_date;
+    private LocalDate release_date;
 
     public String getId() {
         return id;

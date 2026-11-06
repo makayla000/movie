@@ -1,13 +1,19 @@
 package edu.kirkwood;
 
 import edu.kirkwood.dao.*;
+import edu.kirkwood.dao.json.JsonMovieDAO;
+import edu.kirkwood.dao.xml.XmlMovieDAO;
+import edu.kirkwood.view.Animator;
 
 import java.util.List;
 
 public class Main {
     static void main() {
+        Animator animator = new Animator("Loading movies. Please wait.");
+        Thread animatorThread = new Thread(animator);
+        animatorThread.start();
         MovieDAO movieDAO = MovieDAOFactory.getMovieDAO();
-        String title = "Friday the 13th"; // Prompt the user for their search
+        String title = "Scream"; // Prompt the user for their search
         if(movieDAO instanceof XmlMovieDAO) {
             XmlMovieDAO xmlMovieDao = (XmlMovieDAO) movieDAO;
             List<edu.kirkwood.model.xml.MovieSearchResult> results = xmlMovieDao.search(title);
