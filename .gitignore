@@ -37,3 +37,8 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+
+# Application configuration
+src/main/resources/Application.Properties
+src/main/resources/application.properties
