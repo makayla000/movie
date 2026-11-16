@@ -20,10 +20,11 @@ public class MyDataApplication {
         return args -> {
             String title = "Obsession";
             List<MovieEntity> results = movieDAO.search(title);
-            if(results.isEmpty()) {
+            if (results.isEmpty()) {
                 System.out.println("No movies found containing '" + title + "' in the title.");
             } else {
                 results.forEach(System.out::println);
+
             }
         };
     }
