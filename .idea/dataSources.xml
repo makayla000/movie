@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="neondb@ep-jolly-thunder-b54upyer-pooler.c-7.us-east-2.aws.neon.tech" uuid="a480b3f8-16a4-4dc8-b5fb-a9d66230a0d7">
+    <data-source source="LOCAL" name="neondb@ep-purple-haze-bdhirxgv-pooler.c-8.us-east-2.aws.neon.tech" uuid="47787902-e630-44e9-8a6f-5fcbc487695d">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://ep-jolly-thunder-b54upyer-pooler.c-7.us-east-2.aws.neon.tech:5432/neondb?sslmode=require</jdbc-url>
+      <jdbc-url>jdbc:postgresql://ep-purple-haze-bdhirxgv-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&amp;channelBinding=require</jdbc-url>
       <jdbc-additional-properties>
         <property name="com.intellij.clouds.kubernetes.db.host.port" />
         <property name="com.intellij.clouds.kubernetes.db.enabled" value="false" />
