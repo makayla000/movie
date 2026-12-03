@@ -1,0 +1,10 @@
+edu.kirkwood
+edu.kirkwood.dao
+edu.kirkwood.dao.json
+edu.kirkwood.dao.sql
+edu.kirkwood.dao.xml
+edu.kirkwood.model
+edu.kirkwood.model.json
+edu.kirkwood.model.sql
+edu.kirkwood.model.xml
+edu.kirkwood.view
