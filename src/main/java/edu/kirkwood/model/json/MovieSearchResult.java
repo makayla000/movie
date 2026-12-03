@@ -2,11 +2,19 @@ package edu.kirkwood.model.json;
 
 import java.time.LocalDate;
 
+
 public class MovieSearchResult {
     private String id;
     private String title;
     private String overview;
     private LocalDate release_date;
+    // other code omitted
+
+    private String poster_path;
+
+    public String getPoster_path() {
+        return poster_path;
+    }
 
     public String getId() {
         return id;

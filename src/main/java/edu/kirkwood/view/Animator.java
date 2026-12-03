@@ -10,19 +10,21 @@ public class Animator implements Runnable {
         this.message = message;
     }
 
+    /**
+     * Runs this operation.
+     */
     @Override
     public void run() {
         while(running) {
-            System.out.println("\n" + message + states[currentStateIndex]);
+            System.out.print("\r" + message + states[currentStateIndex]);
             currentStateIndex = (currentStateIndex + 1) % states.length;
             try {
-                Thread.sleep(400); // animate the dots every 4/10ths of a second
-                running = false;
+                Thread.sleep(400); // 4/10ths of a second
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                running = false;
             }
         }
-        String cleanup = " ".repeat(message.length());
-        System.out.println("\n" + cleanup+ "\n");
+        String cleanup = " ".repeat(message.length() + states.length);
+        System.out.print("\r" + cleanup + "\r");
     }
 }
