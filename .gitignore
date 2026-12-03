@@ -40,5 +40,4 @@ build/
 
 
 # Application configuration
-src/main/resources/Application.Properties
 src/main/resources/application.properties
