@@ -1,4 +1,5 @@
 edu.kirkwood
+edu.kirkwood.controller
 edu.kirkwood.dao
 edu.kirkwood.dao.json
 edu.kirkwood.dao.sql
