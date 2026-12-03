@@ -273,11 +273,5 @@ public class UserInput {
         }
         return date;
     }
-    /**
-     * Waits for the user to press Enter before continuing.
-     */
-    public static void pressEnterToContinue() {
-        System.out.print("\nPress Enter to continue...");
-        scanner.nextLine();
-    }
+
 }
